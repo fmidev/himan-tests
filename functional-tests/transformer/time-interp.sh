@@ -19,5 +19,5 @@ else
   exit 1
 fi
 
-rm -f ./T-L_height_0_ll_1126_461_0_004.grib
+rm -f ./T-K_height_0_ll_1126_461_0_004.grib
 

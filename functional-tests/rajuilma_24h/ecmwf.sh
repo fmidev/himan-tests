@@ -18,3 +18,5 @@ else
   echo rajuilma/ecmwf failed on CPU
   exit 1
 fi
+
+rm -f fc202205300000+024h00m.grib 

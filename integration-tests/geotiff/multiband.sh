@@ -6,7 +6,7 @@ if [ -z "$HIMAN" ]; then
 	export HIMAN="../../himan"
 fi
 
-rm -f T-K*tif
+rm -f T-K*tif*
 
 . $PWD/initsh
 
@@ -23,4 +23,4 @@ else
   exit 1
 fi
 
-rm -f T-K*tif new
+rm -f T-K*tif* new

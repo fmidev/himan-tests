@@ -21,4 +21,4 @@ else
   exit 1
 fi
 
-#rm -f CBTCU*.grib
+rm -f CBTCU*.grib

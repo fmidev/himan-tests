@@ -18,3 +18,6 @@ else
   echo inversion/meps failed on CPU
   exit 1
 fi
+
+rm -f fc202610210600+003h00m.grib2 
+
