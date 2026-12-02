@@ -1,0 +1,35 @@
+{
+ "projection": "geostationary",
+ "scanning_mode": "+x-y",
+ "ni": 348,
+ "nj": 348,
+ "nr": 6610792,
+ "dx": 340,
+ "dy": 338,
+ "xp": 173500,
+ "yp": 173500,
+ "sub_satellite_longitude": 0,
+ "earth_semi_major": 6378137.0,
+ "earth_semi_minor": 6356752.314245,
+ "source_producer": "999999",
+ "target_producer": "999999",
+ "hours": "0",
+ "origintime": "2026-11-16 10:30:00",
+ "read_data_from_database": false,
+ "file_type": "grib2",
+ "file_packing_type": "ccsds packing",
+ "processqueue": [
+  {
+   "leveltype": "top",
+   "levels": "0",
+   "plugins": [
+    {
+     "name": "transformer",
+     "source_param": "FCI-CH1",
+     "target_param": "FCI-CH1"
+    }
+   ]
+  }
+ ],
+ "write_mode": "single"
+}
