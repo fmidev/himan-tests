@@ -3,7 +3,8 @@ export RADON_HOSTNAME=localhost
 # set port to 5432
 set +u
 if [ -z "$container" ] && [ ! -f "/.dockerenv" ]; then
-  export RADON_PORT=$((10000 + $(id -u)))
+  # keep port within valid range (<= 65535) for large uids
+  export RADON_PORT=$((10000 + $(id -u) % 55000))
 else
   export RADON_PORT=5432
 fi
