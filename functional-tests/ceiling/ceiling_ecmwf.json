@@ -1,6 +1,6 @@
 {
-	"source_geom_name" : "ECEUR0100G2,ECEUR0100",
-	"target_geom_name" : "ECEUR0100G2",
+	"source_geom_name" : "ECEUR0100",
+	"target_geom_name" : "ECEUR0100",
 	"source_producer" : "131,240",
 	"target_producer" : "240",
 	"start_hour" : "1",
