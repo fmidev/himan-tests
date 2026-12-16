@@ -1,0 +1,24 @@
+{
+    "source_geom_name" : "MEPS2500D",
+    "target_geom_name" : "MEPS2500D",
+    "source_producer" : "260",
+    "target_producer" : "260",
+    "origintime" : "2026-12-16 00:00:00",
+    "hours" : "1-1-1",
+    "forecast_type" : "cf",
+    "read_data_from_database" : false,
+    "write_data_to_database" : false,
+    "file_type" : "grib2",
+    "write_mode" : "single",
+    "filename_template" : "PRECFORM5-N_{forecast_type_name}{forecast_type_value:%.0f}.grib2",
+    "processqueue" : [
+    {
+        "leveltype" : "height",
+        "levels" : "0",
+        "plugins" : [ {
+            "name" : "luatool",
+            "luafile" : [ "$HIMAN_SCRIPTS/precipitation-form-masked.lua" ]
+        } ]
+    }
+    ]
+}
