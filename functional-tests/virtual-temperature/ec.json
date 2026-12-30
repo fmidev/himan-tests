@@ -1,0 +1,23 @@
+{
+    "source_geom_name" : "MEPS10000D",
+    "target_geom_name" : "MEPS10000D",
+    "source_producer" : "131",
+    "target_producer" : "240",
+    "origintime" : "2026-12-30 00:00:00",
+    "hours" : "6",
+    "forecast_type" : "deterministic",
+    "read_data_from_database" : false,
+    "write_to_database" : false,
+    "file_type" : "grib2",
+    "write_mode" : "single",
+    "filename_template" : "TVIRT-K.grib2",
+    "processqueue" : [
+    {
+        "leveltype" : "pressure",
+        "levels" : "850",
+        "plugins" : [
+            { "name" : "luatool", "luafile" : [ "$HIMAN_SCRIPTS/virtual-temperature.lua" ], "compute_q" : true }
+        ]
+    }
+    ]
+}

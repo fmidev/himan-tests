@@ -379,6 +379,33 @@ BOOST_AUTO_TEST_CASE(VIRTUAL_TEMPERATURE)
 
 }
 
+BOOST_AUTO_TEST_CASE(SPECIFIC_HUMIDITY_FROM_RH)
+{
+	// saturated air: the same moisture as given by mixing ratio, q = r / (1 + r)
+	const double r = 0.001 * metutil::MixingRatio_<double>(293.15, 100000);
+	BOOST_REQUIRE_CLOSE(metutil::SpecificHumidityFromRH_<double>(100, 293.15, 100000), r / (1 + r), 0.01);
+
+	// 50% humidity: e = 1170.7 Pa
+	BOOST_REQUIRE_CLOSE(metutil::SpecificHumidityFromRH_<double>(50, 293.15, 100000), 0.0073140, 0.01);
+
+	BOOST_REQUIRE_SMALL(metutil::SpecificHumidityFromRH_<double>(0, 293.15, 100000), 1e-12);
+
+	BOOST_REQUIRE(IsMissing(metutil::SpecificHumidityFromRH_<double>(MissingDouble(), 293.15, 100000)));
+	BOOST_REQUIRE(IsMissing(metutil::SpecificHumidityFromRH_<double>(50, MissingDouble(), 100000)));
+}
+
+BOOST_AUTO_TEST_CASE(VIRTUAL_TEMPERATURE_FROM_Q)
+{
+	// 293.15 * (1 + 0.61 * 0.01)
+	BOOST_REQUIRE_CLOSE(metutil::VirtualTemperatureFromQ_<double>(293.15, 0.01), 294.938215, 1e-6);
+
+	// dry air
+	BOOST_REQUIRE_CLOSE(metutil::VirtualTemperatureFromQ_<double>(293.15, 0.), 293.15, 1e-6);
+
+	BOOST_REQUIRE(IsMissing(metutil::VirtualTemperatureFromQ_<double>(MissingDouble(), 0.01)));
+	BOOST_REQUIRE(IsMissing(metutil::VirtualTemperatureFromQ_<double>(293.15, MissingDouble())));
+}
+
 BOOST_AUTO_TEST_CASE(E)
 {
 	double r = 5.04; // g/kg
